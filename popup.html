@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    .header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header h1 { font-size: 15px; font-weight: 600; }
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle .slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.3);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px; height: 16px;
+      left: 3px; top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .toggle input:checked + .slider { background: rgba(255,255,255,0.6); }
+    .toggle input:checked + .slider::before { transform: translateX(18px); }
+    .section { padding: 12px 16px; border-bottom: 1px solid #f0f0f0; }
+    .section:last-child { border-bottom: none; }
+    .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .status-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.green { background: #22c55e; }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #eab308; }
+    input[type="text"] {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: #6366f1; }
+    .profile-preview {
+      background: #f8f8f8;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: "SF Mono", Monaco, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      max-height: 150px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #333;
+    }
+    .profile-preview.empty { color: #999; font-style: italic; font-family: inherit; }
+    .stats { display: flex; gap: 16px; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 18px; font-weight: 700; color: #6366f1; }
+    .stat .desc { font-size: 10px; color: #999; }
+    .btn {
+      display: inline-block;
+      padding: 5px 12px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #4f46e5; }
+    .btn.secondary { background: #e5e7eb; color: #333; }
+    .btn.secondary:hover { background: #d1d5db; }
+    .actions { display: flex; gap: 8px; margin-top: 8px; }
+    .platforms { display: flex; gap: 6px; flex-wrap: wrap; }
+    .platform-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .platform-badge.active { background: #dcfce7; color: #166534; }
+    .platform-badge.inactive { background: #f3f4f6; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>PersonalRAG</h1>
+    <label class="toggle">
+      <input type="checkbox" id="enableToggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="section">
+    <div class="label">Service Status</div>
+    <div class="status-row">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Checking...</span>
+    </div>
+    <div class="platforms" id="platforms"></div>
+  </div>
+
+  <div class="section">
+    <div class="label">User ID</div>
+    <input type="text" id="userId" placeholder="default">
+  </div>
+
+  <div class="section">
+    <div class="label">Service URL</div>
+    <input type="text" id="serviceUrl" placeholder="http://localhost:8000">
+  </div>
+
+  <div class="section">
+    <div class="label">Current Profile</div>
+    <div class="profile-preview empty" id="profilePreview">Loading...</div>
+    <div class="actions">
+      <button class="btn" id="refreshBtn">Refresh</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">Session Stats</div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="statIntercepted">0</div><div class="desc">Intercepted</div></div>
+      <div class="stat"><div class="num" id="statInjected">0</div><div class="desc">Injected</div></div>
+      <div class="stat"><div class="num" id="statObserved">0</div><div class="desc">Observed</div></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
